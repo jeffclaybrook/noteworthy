@@ -17,8 +17,8 @@ export function NoteCard({
    className="space-y-1 p-3 rounded-lg ring-1 ring-foreground/10 transition-shadow cursor-pointer duration-200 shadow-none hover:shadow-md break-inside-avoid mb-2 lg:mb-4"
   >
    <h2 className="font-heading text-base leading-normal font-medium">{note.title}</h2>
-   <p className="text-sm text-muted-foreground line-clamp-7">{note.description}</p>
-   <div className="flex items-center justify-end mt-0.5">
+   <p className="text-sm text-muted-foreground line-clamp-7 mb-1">{note.description}</p>
+   <div className="flex items-center justify-end">
     <Badge variant="secondary">{formatDate(note.updatedAt)}</Badge>
    </div>
   </div>
