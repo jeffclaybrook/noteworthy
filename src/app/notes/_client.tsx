@@ -33,7 +33,7 @@ export function NotesClient({
  }
 
  const sortedNotes = [...notes].sort((a, b) =>
-  new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
  )
 
  const filteredNotes = sortedNotes.filter(note =>
