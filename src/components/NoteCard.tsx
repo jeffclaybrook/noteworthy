@@ -1,7 +1,6 @@
 import { type NoteType } from "@/drizzle/schema"
 import { formatDate } from "@/lib/formatters"
 import { Badge } from "./ui/badge"
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card"
 
 type NoteCardProps = {
  note: NoteType
@@ -13,17 +12,15 @@ export function NoteCard({
  onClick
 }: NoteCardProps) {
  return (
-  <Card
+  <div
    onClick={() => onClick(note)}
-   className="transition-shadow cursor-pointer duration-200 shadow-none hover:shadow-md break-inside-avoid mb-2 lg:mb-4"
+   className="space-y-2 p-2 rounded-lg ring-1 ring-foreground/10 transition-shadow cursor-pointer duration-200 shadow-none hover:shadow-md break-inside-avoid mb-2 lg:mb-4"
   >
-   <CardHeader>
-    <CardTitle>{note.title}</CardTitle>
-    <CardDescription>{note.description}</CardDescription>
-   </CardHeader>
-   <CardFooter>
+   <h2 className="font-heading text-base leading-normal font-medium">{note.title}</h2>
+   <p className="text-sm text-muted-foreground line-clamp-7">{note.description}</p>
+   <div className="flex items-center justify-end">
     <Badge variant="secondary">{formatDate(note.updatedAt)}</Badge>
-   </CardFooter>
-  </Card>
+   </div>
+  </div>
  )
 }

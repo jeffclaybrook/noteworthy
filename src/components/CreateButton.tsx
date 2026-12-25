@@ -22,7 +22,7 @@ export function CreateButton({
    size={isMobile ? "sm" : "lg"}
    aria-label="Create note"
    onClick={onClick}
-   className="fixed bottom-6 right-6 h-12 z-50 shadow-lg rounded-lg lg:px-4"
+   className="fixed bottom-6 right-6 h-14 sm:h-12 z-50 shadow-lg rounded-lg lg:px-4"
   >
    <AddIcon className="size-6" />
    <span className={cn(isMobile ? "hidden" : "inline-block")}>Create</span>
