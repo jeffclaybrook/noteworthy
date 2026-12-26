@@ -4,9 +4,10 @@ import { ChangeEvent, useEffect, useState } from "react"
 import { Atma } from "next/font/google"
 import { useDebouncedCallback } from "use-debounce"
 import { cn } from "@/lib/utils"
-import { type ViewMode } from "@/types/types"
+import { type ViewMode, type SortOrder } from "@/types/types"
 import { Input } from "./ui/input"
 import { LogoIcon, SearchIcon } from "./Icons"
+import { SortToggle } from "./SortToggle"
 import { ThemeToggle } from "./ThemeToggle"
 import { UserButton } from "./UserButton"
 import { ViewToggle } from "./ViewToggle"
@@ -18,13 +19,17 @@ const atma = Atma({
 
 type HeaderProps = {
  view: ViewMode
+ sort: SortOrder
  onToggleView: () => void
+ onToggleSort: () => void
  onSearch: (query: string) => void
 }
 
 export function Header({
  view,
+ sort,
  onToggleView,
+ onToggleSort,
  onSearch
 }: HeaderProps) {
  const [query, setQuery] = useState<string>("")
@@ -81,6 +86,10 @@ export function Header({
     />
    </div>
    <div className="flex items-center justify-end gap-3 flex-1 ml-auto">
+    <SortToggle
+     sort={sort}
+     onToggleSort={onToggleSort}
+    />
     <ThemeToggle />
     <UserButton />
    </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { type NoteType } from "@/drizzle/schema"
-import { type ViewMode } from "@/types/types"
+import { type ViewMode, type SortOrder } from "@/types/types"
 import { BottomSheet } from "@/components/BottomSheet"
 import { CreateButton } from "@/components/CreateButton"
 import { EmptyState } from "@/components/EmptyState"
@@ -15,13 +15,16 @@ import { UserButton } from "@/components/UserButton"
 type NotesClientProps = {
  notes: NoteType[]
  initialView: ViewMode
+ initialSort: SortOrder
 }
 
 export function NotesClient({
  notes,
- initialView
+ initialView,
+ initialSort
 }: NotesClientProps) {
  const [view, setView] = useState<ViewMode>(initialView)
+ const [sort, setSort] = useState<SortOrder>(initialSort)
  const [selectedNote, setSelectedNote] = useState<NoteType | null>(null)
  const [query, setQuery] = useState<string>("")
  const [sheetOpen, setSheetOpen] = useState<boolean>(false)
@@ -32,9 +35,16 @@ export function NotesClient({
   document.cookie = `viewMode=${next}; path=/; max-age=31536000; samesite=lax`
  }
 
- const sortedNotes = [...notes].sort((a, b) =>
-  new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
- )
+ const onToggleSort = () => {
+  const next: SortOrder = sort === "newest" ? "oldest" : "newest"
+  setSort(next)
+  document.cookie = `sortOrder=${next}; path=/; max-age=31536000; samesite=lax`
+ }
+
+ const sortedNotes = [...notes].sort((a, b) => {
+  const diff = new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+  return sort === "newest" ? diff : -diff
+ })
 
  const filteredNotes = sortedNotes.filter(note =>
   note.title?.toLowerCase().includes(query.toLowerCase()) ||
@@ -66,7 +76,9 @@ export function NotesClient({
      <Header
       onSearch={setQuery}
       view={view}
+      sort={sort}
       onToggleView={onToggleView}
+      onToggleSort={onToggleSort}
      />
      {filteredNotes.length === 0 ? (
       <EmptyState message="No matching notes found." />

@@ -24,7 +24,7 @@ export function NotesList({
     whileInView={{ y: 0, opacity: 1 }}
     transition={{ ease: "easeInOut", duration: 1 }}
     className={cn(
-     "mt-20 p-2",
+     "mt-16 p-2",
      view === "grid"
       ? "columns-2 lg:columns-4 gap-2 lg:gap-4 lg:px-4"
       : "flex flex-col lg:px-0 max-w-xl w-full mx-auto"

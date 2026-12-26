@@ -6,6 +6,18 @@ export const AddIcon = (props: SVGProps<SVGSVGElement>) => (
  </svg>
 )
 
+export const ArrowDownIcon = (props: SVGProps<SVGSVGElement>) => (
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" {...props}>
+  <path d="M11.25,16.63V5.25q0-0.32 0.22-0.53T12,4.5t0.53,0.22t0.22,0.53V16.63l5.17-5.17q0.22-0.22 0.52-0.22t0.53,0.24Q19.19,11.71 19.2,12t-0.22,0.53l-6.34,6.34q-0.14,0.14-0.3,0.2T12,19.12t-0.34-0.06t-0.3-0.2L5.03,12.53q-0.21-0.21-0.21-0.51t0.21-0.54q0.23-0.23 0.53-0.23T6.1,11.47l5.15,5.15Z" />
+ </svg>
+)
+
+export const ArrowUpIcon = (props: SVGProps<SVGSVGElement>) => (
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" {...props}>
+  <path d="M11.25,7.37L6.08,12.54q-0.22,0.22-0.52,0.22T5.03,12.53Q4.81,12.29 4.8,12t0.22-0.53l6.34-6.34q0.14-0.14 0.3-0.2T12,4.88t0.34,0.06t0.3,0.2l6.34,6.34q0.21,0.21 0.21,0.51t-0.21,0.54q-0.23,0.23-0.53,0.23T17.9,12.53L12.75,7.37V18.75q0,0.32-0.22,0.53T12,19.5t-0.53-0.22t-0.22-0.53V7.37Z" />
+ </svg>
+)
+
 export const CloseIcon = (props: SVGProps<SVGSVGElement>) => (
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" {...props}>
   <path d="M12,13.05L6.93,18.13Q6.72,18.33 6.4,18.34T5.87,18.13T5.66,17.6t0.22-0.53L10.95,12L5.87,6.93Q5.67,6.72 5.66,6.4T5.87,5.87T6.4,5.66T6.93,5.87L12,10.95l5.07-5.07q0.21-0.21 0.52-0.21t0.53,0.21T18.34,6.4T18.13,6.93L13.05,12l5.07,5.07q0.21,0.21 0.21,0.52t-0.21,0.53T17.6,18.34t-0.53-0.22L12,13.05Z" />
