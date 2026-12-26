@@ -1,4 +1,6 @@
 import { Atma } from "next/font/google"
+import { redirect } from "next/navigation"
+import { getOptionalSession } from "@/lib/get-session"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { LogoIcon } from "@/components/Icons"
@@ -10,7 +12,13 @@ const atma = Atma({
  weight: ["400", "600"]
 })
 
-export default function Home() {
+export default async function Home() {
+ const session = await getOptionalSession()
+
+ if (session) {
+  redirect("/notes")
+ }
+
  return (
   <>
    <header className="flex items-center justify-between gap-2 fixed top-0 left-0 w-full p-2 lg:px-4 z-50">

@@ -1,5 +1,4 @@
-"use server"
-
+import "server-only"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { eq } from "drizzle-orm"

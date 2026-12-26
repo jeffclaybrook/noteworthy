@@ -1,6 +1,14 @@
+import { redirect } from "next/navigation"
+import { getOptionalSession } from "@/lib/get-session"
 import { SignInForm } from "@/components/SignInForm"
 
-export default function SignIn() {
+export default async function SignIn() {
+ const session = await getOptionalSession()
+
+ if (session) {
+  redirect("/notes")
+ }
+
  return (
   <SignInForm />
  )
