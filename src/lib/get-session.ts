@@ -12,7 +12,7 @@ export async function getSession() {
  })
 
  if (!session) {
-  redirect("/auth/sign-in")
+  redirect("/")
  }
 
  const currentUser = await db.query.user.findFirst({
@@ -20,7 +20,7 @@ export async function getSession() {
  })
 
  if (!currentUser) {
-  redirect("/auth/sign-in")
+  redirect("/")
  }
 
  return {
