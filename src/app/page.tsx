@@ -8,6 +8,8 @@ import { ThemeToggle } from "@/components/ThemeToggle"
 import Image from "next/image"
 import Link from "next/link"
 
+export const instant = false
+
 const atma = Atma({
  weight: ["400", "600"]
 })

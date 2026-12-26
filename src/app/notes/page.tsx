@@ -3,6 +3,8 @@ import { getNotes } from "@/lib/queries/note"
 import { type ViewMode, type SortOrder } from "@/types/types"
 import { NotesClient } from "./_client"
 
+export const instant = false
+
 export default async function Notes() {
  const notes = await getNotes()
  const storedView = (await cookies()).get("viewMode")?.value
